@@ -1,0 +1,20 @@
+class TurboTermicaCard extends HTMLElement{
+ setConfig(c){this.config=c||{}}
+ set hass(h){this._h=h;this.render()}
+ render(){if(!this._h)return;
+ const areas=[
+  ['CUCINA','climate.samsung_airconditioner_artik051_prac_20k',40,29,14,37],
+  ['CAMERA ALAIN/GIULIA','climate.samsung_airconditioner_artik051_prac_20k_4',55,8,14,26],
+  ['BAGNO','climate.samsung_airconditioner_artik051_prac_20k_2',58,53,8,12],
+  ['CAMERA EDEN','climate.samsung_airconditioner_artik051_prac_20k_3',54,65,12,27],
+  ['CAMERA EST','climate.samsung_airconditioner_tp1x_da_ac_rac_01001_0000',40,54,13,33],
+  ['BAGNO EST','climate.samsung_airconditioner_tp1x_da_ac_rac_01001_0000_2',44,54,9,11]];
+ const col=t=>t<18?'rgba(0,120,255,.55)':t<20?'rgba(0,200,255,.5)':t<22?'rgba(0,255,170,.45)':t<24?'rgba(255,200,0,.5)':'rgba(255,80,0,.6)';
+ let html='<ha-card style="overflow:hidden;border-radius:18px;border:2px solid #00e5ff;background:#000"><div style="position:relative;width:100%">';
+ html+='<img src="/api/image/serve/e2e16520673c3261d6ddd92bd8f52377/512x512" style="width:100%;display:block">';
+ areas.forEach(a=>{const s=this._h.states[a[1]];const t=s?s.attributes.current_temperature:null;const on=s&&s.state!=='off';
+  html+=`<div title="${a[0]}" style="position:absolute;left:${a[2]}%;top:${a[3]}%;width:${a[4]}%;height:${a[5]}%;background:${t==null?'rgba(128,128,128,.4)':col(t)};border:2px solid ${on?'#ff6600':'#00e5ff'};border-radius:8px;color:#fff;font:700 11px sans-serif;text-align:center;padding-top:4px;cursor:pointer" onclick="this.getRootNode().host.more('${a[1]}')">${a[0]}<br><span style="font-size:16px">${t==null?'?':t+'°'}</span><br>${s?s.state:''}</div>`});
+ html+='</div></ha-card>';this.innerHTML=html}
+ more(e){this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:e},bubbles:true,composed:true}))}
+ getCardSize(){return 6}}
+customElements.define('turbo-termica-card',TurboTermicaCard);
