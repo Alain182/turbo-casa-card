@@ -1,7 +1,7 @@
 class TurboCasaCard extends HTMLElement{
  setConfig(c){this.config=c||{};this.slide=0;this.attachShadow({mode:'open'});
   this.shadowRoot.innerHTML=`<style>
-  :host{display:block}ha-card{border-radius:40px;overflow:hidden;position:relative;aspect-ratio:1;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 38%,rgba(70,70,70,.55),rgba(10,14,18,.94) 72%);border:1px solid rgba(0,255,255,.5);box-shadow:0 0 22px rgba(0,255,255,.22),inset 0 0 35px rgba(0,255,255,.06);font-family:inherit}
+  :host{display:block}ha-card{border-radius:40px;overflow:hidden;position:relative;min-height:340px;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 38%,rgba(70,70,70,.55),rgba(10,14,18,.94) 72%);border:1px solid rgba(0,255,255,.5);box-shadow:0 0 22px rgba(0,255,255,.22),inset 0 0 35px rgba(0,255,255,.06);font-family:inherit}
   .scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 22px 76px;box-sizing:border-box;animation:fade .7s ease}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px currentColor)}}
@@ -19,7 +19,7 @@ class TurboCasaCard extends HTMLElement{
   this.shadowRoot.querySelector('ha-card').onclick=()=>{this.slide=(this.slide+1)%6;this.render()};
   clearInterval(this.timer);this.timer=setInterval(()=>{this.slide=(this.slide+1)%6;this.render()},4000);}
  set hass(h){this._hass=h;this.render()}
- val(id){const s=this._hass?.states[id];return s&&!['unavailable','unknown'].includes(s.state)?s.state:null}
+ val(id){const s=this._hass&&this._hass.states[id];return s&&!['unavailable','unknown'].includes(s.state)?s.state:null}
  num(id){const v=parseFloat(this.val(id));return isNaN(v)?null:v}
  render(){if(!this._hass||!this.shadowRoot)return;const now=new Date();
   const temp=this.num('sensor.temperatura_media_casa_principale'),hum=this.num('sensor.media_umidita_casa'),pw=this.num('sensor.centrale_casa_potenza_di_fase_a');
