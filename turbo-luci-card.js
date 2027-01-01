@@ -13,7 +13,7 @@ class TurboLuciCard extends HTMLElement{
   this.points.forEach(([e,top,left,c,title,icon,mode])=>{const st=this._hass.states[e];if(!st||['unavailable','unknown'].includes(st.state))return;
    if(e.includes('spotify')&&st.state!=='playing')return;
    const on=e==='select.eas_700_opmode'? !['off','unknown'].includes(st.state.toLowerCase()) : !['off','idle','paused'].includes(st.state);
-   const b=document.createElement('button');b.className='pt'+(on?' on':'');b.title=title;b.style.top=top+'%';b.style.left=left+'%';b.style.setProperty('--c',c);
+   const b=document.createElement('button');b.className='pt'+(on?' on':'');b.title=title;b.style.top=top+'%';b.style.left=left+'%';let col=c;if(e.startsWith('climate.'))col={heat:'#ff6600',cool:'#00bfff',dry:'#ffd700',fan_only:'#00ffaa',auto:'#e040fb'}[st.state]||c;b.style.setProperty('--c',col);
    b.innerHTML=`<ha-icon icon="${icon||'mdi:lightbulb'}"></ha-icon>`;
    b.onclick=()=>{if(mode==='info'){const ev=new Event('hass-more-info',{bubbles:true,composed:true});ev.detail={entityId:e};this.dispatchEvent(ev);}else this._hass.callService(e.split('.')[0],'toggle',{entity_id:e});};
    b.oncontextmenu=ev=>{ev.preventDefault();const e2=new Event('hass-more-info',{bubbles:true,composed:true});e2.detail={entityId:e};this.dispatchEvent(e2);};
