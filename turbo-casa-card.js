@@ -20,7 +20,7 @@ class TurboCasaCard extends HTMLElement{
   this.shadowRoot.querySelector('.c').innerHTML=slides[this.slide];
   const w=this.val('weather.forecast_home');const wi={sunny:'☀️',partlycloudy:'⛅',cloudy:'☁️',rainy:'🌧️',snowy:'❄️',clear_night:'🌙'}[w]||'';this.shadowRoot.querySelector('.dots').innerHTML=`<span style='float:right;font-size:34px;filter:drop-shadow(0 0 8px white)'>${wi}</span>`;
   const energy=[sol===null?'':`☀️ ${(sol/1000).toFixed(1)}kW`,daily===null?'':`📈 ${daily.toFixed(1)}kWh`,batt===null?'':`🔋 ${batt.toFixed(0)}%`].filter(Boolean).join(' ');
-  this.shadowRoot.querySelector('.bar').innerHTML=`<span class="pill">💧 ${hum===null?'--':hum.toFixed(0)+'%'}</span><span class="pill">⚡ ${pw===null?'--':(pw/1000).toFixed(1)+'kW'} ${energy}</span>`;
+  const splits=['climate.samsung_airconditioner_artik051_prac_20k','climate.samsung_airconditioner_artik051_prac_20k_4','climate.samsung_airconditioner_artik051_prac_20k_2','climate.samsung_airconditioner_artik051_prac_20k_3','climate.samsung_airconditioner_tp1x_da_ac_rac_01001_0000','climate.samsung_airconditioner_tp1x_da_ac_rac_01001_0000_2'];const bolts=splits.filter(e=>!['off','unavailable','unknown',null].includes(this.val(e))).map(()=>'⚡').join('');this.shadowRoot.querySelector('.bar').innerHTML=`<span class="pill">💧 ${hum===null?'--':hum.toFixed(0)+'%'}</span><span class="pill">⚡ ${pw===null?'--':(pw/1000).toFixed(1)+'kW'} ${bolts} ${energy}</span><span class="pill">🛡️</span>`;
  }
  getCardSize(){return 3}
 }
