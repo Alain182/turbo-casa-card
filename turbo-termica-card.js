@@ -13,7 +13,7 @@ class TurboTermicaCard extends HTMLElement{
  let html='<ha-card style="overflow:hidden;border-radius:18px;border:2px solid #00e5ff;background:#000"><div style="position:relative;width:100%">';
  html+='<img src="/api/image/serve/e2e16520673c3261d6ddd92bd8f52377/512x512" style="width:100%;display:block">';
  areas.forEach(a=>{const s=this._h.states[a[1]];const t=s?s.attributes.current_temperature:null;const on=s&&s.state!=='off';
-  html+=`<div title="${a[0]}" style="position:absolute;left:${a[2]}%;top:${a[3]}%;width:${a[4]}%;height:${a[5]}%;background:${t==null?'rgba(128,128,128,.4)':col(t)};border:2px solid ${on?'#ff6600':'#00e5ff'};border-radius:8px;color:#fff;font:700 11px sans-serif;text-align:center;padding-top:4px;cursor:pointer" onclick="this.getRootNode().host.more('${a[1]}')">${a[0]}<br><span style="font-size:16px">${t==null?'?':t+'°'}</span><br>${s?s.state:''}</div>`});
+  html+=`<div title="${a[0]}" style="position:absolute;left:${a[2]}%;top:${a[3]}%;width:${a[4]}%;height:${a[5]}%;background:${t==null?'rgba(128,128,128,.4)':col(t)};border:2px solid ${on?'#ff6600':'#00e5ff'};border-radius:12px;box-shadow:inset 0 0 30px rgba(255,255,255,.25),0 0 18px rgba(0,229,255,.35);color:#fff;font:700 10px sans-serif;text-shadow:0 1px 3px #000;backdrop-filter:blur(1px);text-align:center;padding-top:4px;cursor:pointer" onclick="this.getRootNode().host.more('${a[1]}')">${a[0]}<br><span style="font-size:16px">${t==null?'?':t+'°'}</span><br>${s?s.state:''}</div>`});
  html+='</div></ha-card>';this.innerHTML=html}
  more(e){this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:e},bubbles:true,composed:true}))}
  getCardSize(){return 6}}
