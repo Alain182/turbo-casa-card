@@ -1,7 +1,7 @@
 class TurboCasaCard extends HTMLElement{
  setConfig(c){this.config=c||{};this.slide=0;this.attachShadow({mode:'open'});
   this.shadowRoot.innerHTML=`<style>
-  :host{display:block}ha-card{border-radius:40px;overflow:hidden;position:relative;min-height:340px;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 38%,rgba(70,70,70,.55),rgba(10,14,18,.94) 72%);border:1px solid rgba(0,255,255,.5);box-shadow:0 0 22px rgba(0,255,255,.22),inset 0 0 35px rgba(0,255,255,.06);font-family:inherit}
+  :host{display:block}ha-card{border-radius:40px;overflow:hidden;position:relative;min-height:340px;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 30%,rgba(0,191,255,.18),transparent 55%),radial-gradient(circle at 85% 15%,rgba(255,215,0,.14),transparent 40%),linear-gradient(160deg,rgba(45,55,65,.92),rgba(8,12,16,.97));border:1px solid rgba(0,255,255,.5);box-shadow:0 0 22px rgba(0,255,255,.22),inset 0 0 35px rgba(0,255,255,.06);font-family:inherit}
   .scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 22px 76px;box-sizing:border-box;animation:fade .7s ease}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px currentColor)}}
@@ -14,7 +14,7 @@ class TurboCasaCard extends HTMLElement{
   .weather{font-size:46px;line-height:1;transform:scaleX(-1);filter:drop-shadow(0 0 12px #fff)}
   .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:2}
   .bar .pill{font-size:11px;border-color:rgba(0,255,127,.35)}
-  .house{font-size:96px;line-height:1;color:#00ff7f;text-shadow:0 0 28px #00ff7f;animation:pulse 3s infinite}
+  .house{font-size:118px;line-height:1;color:#00ff7f;text-shadow:0 0 28px #00ff7f;animation:pulse 3s infinite}
   </style><ha-card><div class="top"></div><div class="scene"></div><div class="bar"></div></ha-card>`;
   this.shadowRoot.querySelector('ha-card').onclick=()=>{this.slide=(this.slide+1)%6;this.render()};
   clearInterval(this.timer);this.timer=setInterval(()=>{this.slide=(this.slide+1)%6;this.render()},4000);}
